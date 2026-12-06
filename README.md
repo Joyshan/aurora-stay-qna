@@ -6,29 +6,52 @@ Built as Project 4 (Deploying AI Solutions) of the PGP in AI/ML: Business Applic
 
 ## Results
 
-| Metric | Threshold | Evaluation set | Test set (unseen) |
-|---|---|---|---|
-| Faithfulness | ≥ 0.85 | **0.931** | **0.899** |
-| Contextual Recall | ≥ 0.80 | **0.801** | 0.633 |
-| Contextual Precision | ≥ 0.75 | 0.671 | 0.486 |
-| Answer Relevancy | ≥ 0.75 | **0.755** | 0.672 |
-| Queries confidently answered (composite ≥ 0.75) | ≥ 50% | **70%** | **60%** |
+| Metric | Threshold | Baseline (test) | Improved (eval) | Improved (test, unseen) |
+|---|---|---|---|---|
+| Faithfulness | ≥ 0.85 | 0.929 | **0.990** | **0.980** |
+| Contextual Recall | ≥ 0.80 | 0.763 | **0.923** | **0.941** |
+| Contextual Precision | ≥ 0.75 | 0.569 | **0.762** | 0.718 |
+| Answer Relevancy | ≥ 0.75 | 0.734 | **0.914** | **0.910** |
+| Queries confidently answered (composite ≥ 0.75) | ≥ 50% | 70% | **90%** | **96.7%** |
+| Mean composite | | 0.777 | 0.913 | 0.904 |
 
-Scores are LLM-judged (DeepEval GEval, `gpt-4o` as judge) on 10 evaluation and 10 test questions. Bold means the threshold was met. Answers stay faithful. The main weakness is retrieving single rows from the property tables. The full analysis and recommendations are at the end of the notebook.
+Scores are LLM-judged (DeepEval GEval, `gpt-4o` as judge) on 10 evaluation and 10 test questions. Improved scores are averages of 3 runs. Every design choice was made on the evaluation set only; the test set was used once at the end.
 
 ## How it works
 
 1. **Parse.** Docling converts the four policy PDFs to markdown and keeps their tables.
-2. **Chunk.** A custom section- and table-aware splitter limits each chunk to 120 tokens, because the embedding model reads at most 128. Every chunk is prefixed with `Document | Section`, and table pieces repeat their header row.
-3. **Embed and index.** Chunks are embedded with `HarishMaths/Hotel-Policy-Embedding` and stored in a FAISS index.
-4. **Generate.** `gpt-4o-mini` (temperature 0) answers from the top `k = 6` chunks under strict grounding rules, and says so when the documents don't contain the answer.
-5. **Evaluate.** Answers are scored on faithfulness, contextual recall, contextual precision and answer relevancy, then combined into a weighted composite that routes each answer to Auto Answer or Manual Lookup.
-6. **Serve.** A Flask API (`backend/`) and a Streamlit UI (`frontend/`), each with its own Dockerfile, run in GitHub Codespaces.
+2. **Chunk.** A custom section- and table-aware splitter limits each chunk to 120 tokens, because the embedding model reads at most 128. Every chunk is prefixed with `Document | Section`, table pieces repeat their header row, and navigation and metadata blocks are removed.
+3. **Retrieve.**
+   - `HarishMaths/Hotel-Policy-Embedding` + FAISS with maximal marginal relevance (MMR) retrieval, so near-duplicate chunks don't crowd the results.
+   - Fused with BM25 keyword search by reciprocal rank fusion.
+   - Re-ranked with the `BAAI/bge-reranker-base` cross-encoder, keeping the top `k = 8`.
+   - Multi-part questions are first split into sub-questions.
+4. **Look up properties.** When a question names a property by code, name or city, that property's row (check-in/out, parking, pets, breakfast) is added to the context directly.
+5. **Generate.** `gpt-4o-mini` (temperature 0) answers from the retrieved context under strict grounding rules, answers the parts it can, and cites its source.
+6. **Evaluate.** Answers are scored on faithfulness, contextual recall, contextual precision and answer relevancy, combined into a weighted composite that routes each answer to Auto Answer or Manual Lookup.
+7. **Serve.** A Flask API (`backend/`) and a Streamlit UI (`frontend/`), each with its own Dockerfile, run in GitHub Codespaces. `backend/pipeline_config.json` records the selected improvements, so the API runs exactly the evaluated configuration.
+
+### How the improvements were chosen
+
+Each improvement was added one at a time on the evaluation set (3 runs each), with a decision rule fixed in advance. Cheap steps were kept unless they hurt the composite by more than 0.01. Steps that add a dependency, model or LLM call had to raise it by more than 0.01.
+
+| Step | Composite (eval) | Decision |
+|---|---|---|
+| Baseline | 0.811 | |
+| 1. Remove boilerplate chunks | 0.809 | kept |
+| 2. MMR retrieval | 0.818 | kept |
+| 3. "Answer the parts you can" rule | 0.839 | kept |
+| 4. Property profile lookup | 0.865 | kept |
+| 5. Hybrid BM25 + dense | 0.879 | kept |
+| 6. Cross-encoder re-ranking | 0.904 | kept |
+| 7. Query decomposition | 0.916 | kept |
+| 8. `bge-small-en-v1.5` embeddings | 0.908 | dropped |
 
 ## Repository layout
 
 ```
-backend/     Flask API: app.py, rag_utils.py, requirements.txt, Dockerfile, faiss_index/
+backend/     Flask API: app.py, rag_utils.py (pipeline), pipeline_config.json, property_profiles.json,
+             requirements.txt, Dockerfile, faiss_index/
 frontend/    Streamlit UI: app.py, requirements.txt, Dockerfile
 notebooks/   Full notebook: data understanding, RAG, evaluation, deployment, insights
 data/raw/    Policy PDFs, evaluation.csv, test.csv
@@ -64,7 +87,7 @@ The frontend calls the backend at `http://localhost:7860`, so in Codespaces both
 ```sh
 curl -X POST http://localhost:7860/v1/answer_with_relevant_chunks \
   -H "Content-Type: application/json" \
-  -d '{"query": "What is the pet fee at ASH-CHI Loop?", "k": 6}'
+  -d '{"query": "What is the pet fee at ASH-CHI Loop?", "k": 8}'
 ```
 
 ## Secrets

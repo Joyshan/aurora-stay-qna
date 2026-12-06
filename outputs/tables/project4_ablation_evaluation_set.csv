@@ -1,0 +1,10 @@
+Step,Faithfulness,Contextual Recall,Contextual Precision,Answer Relevancy,Composite,Run spread (max-min),Confident %,Decision,Change vs best
+0. Baseline (as evaluated above),0.93,0.823,0.644,0.755,0.811,0.006,60.0,reference,
+1. Remove boilerplate chunks,0.894,0.816,0.65,0.813,0.809,0.003,70.0,kept (low cost),-0.002
+2. MMR (diverse) retrieval,0.944,0.796,0.631,0.812,0.818,0.003,60.0,kept (low cost),0.007
+3. Answer-the-parts-you-can rule,0.95,0.794,0.629,0.909,0.839,0.003,73.3,kept (low cost),0.021
+4. Property profile lookup,0.959,0.841,0.67,0.925,0.865,0.003,80.0,kept (low cost),0.026
+5. Hybrid BM25 + dense retrieval,0.981,0.859,0.695,0.909,0.879,0.002,80.0,kept (high cost),0.014
+6. Cross-encoder re-ranking,0.989,0.913,0.73,0.917,0.904,0.004,90.0,kept (high cost),0.025
+7. Query decomposition,0.99,0.945,0.744,0.919,0.916,0.003,90.0,kept (high cost),0.012
+8. Embedding model: bge-small-en-v1.5,0.992,0.927,0.734,0.911,0.908,0.006,90.0,dropped (high cost),-0.008

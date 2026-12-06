@@ -1,6 +1,6 @@
 Metric,Evaluation set,Test set,Threshold
-Faithfulness,0.931,0.899,0.85
-Contextual Recall,0.801,0.633,0.8
-Contextual Precision,0.671,0.486,0.75
-Answer Relevancy,0.755,0.672,0.75
-Queries Confidently Answered (composite >= 0.75),0.7,0.6,0.5
+Faithfulness,0.92,0.929,0.85
+Contextual Recall,0.808,0.763,0.8
+Contextual Precision,0.64,0.569,0.75
+Answer Relevancy,0.753,0.734,0.75
+Queries Confidently Answered (composite >= 0.75),0.6,0.7,0.5

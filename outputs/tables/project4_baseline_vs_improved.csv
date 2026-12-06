@@ -1,0 +1,7 @@
+Metric,Threshold,Baseline: eval,Improved: eval,Baseline: test,Improved: test
+Faithfulness,0.85,0.92,0.99,0.929,0.98
+Contextual Recall,0.8,0.808,0.923,0.763,0.941
+Contextual Precision,0.75,0.64,0.762,0.569,0.718
+Answer Relevancy,0.75,0.753,0.914,0.734,0.91
+Queries Confidently Answered (composite >= 0.75),0.5,0.6,0.9,0.7,0.967
+Mean composite score,,0.803,0.913,0.777,0.904

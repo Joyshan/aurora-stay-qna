@@ -4,16 +4,17 @@ from flask import Flask, request, jsonify
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 
-# Import RAG utility functions
-from rag_utils import retrieve, rag
+# Import RAG utility functions (improved pipeline, configured by pipeline_config.json)
+from rag_utils import retrieve, rag, make_embeddings, warm_up, PIPELINE_CONFIG
 
 
 # ---------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------
 
-EMBED_MODEL = "HarishMaths/Hotel-Policy-Embedding"
+EMBED_MODEL = PIPELINE_CONFIG["embed_model"]     # model selected in the notebook
 VECTORSTORE_PATH = "faiss_index"
+DEFAULT_K = PIPELINE_CONFIG["k"]                 # k selected in the notebook
 
 
 # ---------------------------------------------------------
@@ -27,11 +28,7 @@ rag_api = Flask("Aurora Stay API")
 # Load the embedding model
 # ---------------------------------------------------------
 
-embeddings = HuggingFaceEmbeddings(
-    model_name=EMBED_MODEL,
-    model_kwargs={"device": "cpu"},
-    encode_kwargs={"normalize_embeddings": True},
-)
+embeddings = make_embeddings()   # same settings as when the index was built
 
 
 # ---------------------------------------------------------
@@ -45,6 +42,9 @@ vectorstore = FAISS.load_local(
 )
 
 print(f"Vectors stored: {vectorstore.index.ntotal}")
+
+# Build BM25 / load the re-ranker now, so the first request is not slow
+warm_up(vectorstore)
 
 
 # ---------------------------------------------------------
@@ -83,7 +83,7 @@ def relevant_chunks():
 
     # Extract parameters
     query = data["query"]
-    k = data.get("k", 2)
+    k = data.get("k", DEFAULT_K)
 
     # Retrieve relevant chunks
     chunks = retrieve(
@@ -128,7 +128,7 @@ def answer_with_relevant_chunks():
 
     # Extract parameters
     query = data["query"]
-    k = data.get("k", 2)
+    k = data.get("k", DEFAULT_K)
     model_name = data.get("model_name", "gpt-4o-mini")
     temperature = data.get("temperature", 0.0)
     top_p = data.get("top_p", 1.0)
@@ -185,7 +185,7 @@ def answer():
 
     # Extract parameters
     query = data["query"]
-    k = data.get("k", 2)
+    k = data.get("k", DEFAULT_K)
     model_name = data.get("model_name", "gpt-4o-mini")
     temperature = data.get("temperature", 0.0)
     top_p = data.get("top_p", 1.0)

@@ -33,7 +33,7 @@ with st.sidebar:
         "k (chunks to retrieve)",
         min_value=1,
         max_value=10,
-        value=6,
+        value=8,
         help="Number of relevant chunks fetched from the vector store."
     )
 

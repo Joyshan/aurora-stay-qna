@@ -1,0 +1,44 @@
+[
+  {
+    "Property": "ASH-ATL Midtown, Atlanta GA",
+    "Check-in / out": "3:00 PM / 11:00 AM",
+    "Parking": "Self parking, $28 per night",
+    "Pets": "$75 per stay; 2 pets max",
+    "Breakfast": "$19 adult, $10 child"
+  },
+  {
+    "Property": "ASH-BOS Harbor, Boston MA",
+    "Check-in / out": "4:00 PM / 11:00 AM",
+    "Parking": "Valet only, $65 per night",
+    "Pets": "No pets except service animals",
+    "Breakfast": "Included with room"
+  },
+  {
+    "Property": "ASH-CHI Loop, Chicago IL",
+    "Check-in / out": "3:00 PM / 12:00 PM",
+    "Parking": "Self parking, $42 per night",
+    "Pets": "$50 per night, $150 stay cap",
+    "Breakfast": "$22 per person"
+  },
+  {
+    "Property": "ASH-DEN Union, Denver CO",
+    "Check-in / out": "4:00 PM / 11:00 AM",
+    "Parking": "Garage, $35 per night",
+    "Pets": "$75 per stay; 2 pets max",
+    "Breakfast": "$18 per person"
+  },
+  {
+    "Property": "ASH-MIA Brickell, Miami FL",
+    "Check-in / out": "4:00 PM / 11:00 AM",
+    "Parking": "Valet, $55 per night",
+    "Pets": "$100 per stay; 2 pets max",
+    "Breakfast": "$24 per person"
+  },
+  {
+    "Property": "ASH-SEA Pike, Seattle WA",
+    "Check-in / out": "3:00 PM / 12:00 PM",
+    "Parking": "No on-site parking; partner garage, $38 per night",
+    "Pets": "$75 per stay; 2 pets max",
+    "Breakfast": "Included with room"
+  }
+]

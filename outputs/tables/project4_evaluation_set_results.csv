@@ -1,11 +1,11 @@
 Question,Faithfulness Score,Contextual Recall Score,Contextual Precision Score,Answer Relevancy Score,Composite Score,Type
-"What time can I check in at ASH-CHI Loop, and when do I need to be out?",1.0,0.9826711794070674,0.7915149702227611,0.89037659175114,0.932046107246547,AUTO ANSWER
-I have a flexible reservation for next Friday. How late can I cancel without being charged?,0.9166189575462729,0.5804102586426915,0.651483627331306,0.7881364844349976,0.7538432221551291,AUTO ANSWER
-"I am staying at ASH-MIA Brickell with a dog on an Advance Purchase rate. What will the dog cost, and can I cancel for a refund?",0.965796404766896,0.9486292508528253,0.7514158498562181,0.9833324595312023,0.922135716259104,AUTO ANSWER
-How much could AuroraStay charge if a guest smokes or vapes in a room?,0.9800692002095955,0.9181705165740347,0.7977289207730375,0.9752012573759797,0.9271528848466706,AUTO ANSWER
-"I have a service dog at ASH-BOS Harbor. Do I pay the pet fee, and what can the front desk ask me?",1.0,0.9952574126822433,0.8795658100063154,1.0,0.9747275151718238,AUTO ANSWER
-"For ASH-SEA Pike, is breakfast included and what should I budget for parking?",0.759344008472602,0.4828475524107539,0.10880412136106861,0.33717757802234666,0.47567863094478213,MANUAL LOOKUP
-"I booked AuroraStay Austin North. Is there a pool, and can I reserve a cabana?",1.0,0.993439516254093,0.8060919868864673,0.9951142221377823,0.9586011208683731,AUTO ANSWER
-I checked out yesterday and my card still shows a pending incidental hold. Was I charged twice?,0.9978712648206548,0.9956634201236092,0.8073572740891816,0.982218913052195,0.9560860351464068,AUTO ANSWER
-The room next door has been loud since midnight. What is AuroraStay supposed to do?,0.8711723092552953,0.6289619438492839,0.8041789646333811,0.289802700944689,0.6809471273172883,ASSISTED REVIEW
-I canceled my flexible booking after the deadline and now see a one-night charge. Can someone still refund it?,0.8173986523850602,0.47953186146169563,0.31133502094898036,0.30569058804725924,0.5293776154994428,ASSISTED REVIEW
+"What time can I check in at ASH-CHI Loop, and when do I need to be out?",1.0,1.0,0.7599823861916588,0.997241471777321,0.9514447715937959,AUTO ANSWER
+I have a flexible reservation for next Friday. How late can I cancel without being charged?,0.9985042913406849,0.9763483763554293,0.7637048333710271,0.8894424658877595,0.9241930559098543,AUTO ANSWER
+"I am staying at ASH-MIA Brickell with a dog on an Advance Purchase rate. What will the dog cost, and can I cancel for a refund?",1.0,0.9672331699179286,0.7381634714978447,0.9795658100063156,0.9353541487803141,AUTO ANSWER
+How much could AuroraStay charge if a guest smokes or vapes in a room?,1.0,0.9930458255494171,0.8157523012408765,0.9909907006038049,0.9596100567562905,AUTO ANSWER
+"I have a service dog at ASH-BOS Harbor. Do I pay the pet fee, and what can the front desk ask me?",0.9046574377688092,0.5156564489897627,0.5771097040294083,0.812059065134038,0.7233779692992132,ASSISTED REVIEW
+"For ASH-SEA Pike, is breakfast included and what should I budget for parking?",0.6985637877219808,0.655485088494751,0.09344332485774925,0.3198850132562737,0.4910342654491856,MANUAL LOOKUP
+"I booked AuroraStay Austin North. Is there a pool, and can I reserve a cabana?",1.0,0.9963230533924401,0.8734119526900184,1.0,0.9737631538861138,AUTO ANSWER
+I checked out yesterday and my card still shows a pending incidental hold. Was I charged twice?,0.9810478908670323,0.9100439713224773,0.784792878396068,0.9721743206297596,0.9222711944392461,AUTO ANSWER
+The room next door has been loud since midnight. What is AuroraStay supposed to do?,0.8551115729895,0.6297029739130723,0.7111587021929606,0.2815208893488697,0.6552507123329591,ASSISTED REVIEW
+I canceled my flexible booking after the deadline and now see a one-night charge. Can someone still refund it?,0.7601537153029496,0.44011234229360846,0.2780228875939855,0.2905929365894738,0.4898050507661263,MANUAL LOOKUP

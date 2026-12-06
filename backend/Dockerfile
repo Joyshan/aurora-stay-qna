@@ -14,14 +14,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 ENV HF_HOME=/app/huggingface
 
-# Download the model at build time
+# Download the models selected in pipeline_config.json at build time
+# (embedding model always; cross-encoder re-ranker only if re-ranking was selected)
 RUN python -c "\
-from langchain_huggingface import HuggingFaceEmbeddings; \
-HuggingFaceEmbeddings( \
-    model_name='HarishMaths/Hotel-Policy-Embedding', \
-    model_kwargs={'device': 'cpu'}, \
-    encode_kwargs={'normalize_embeddings': True} \
-)"
+import json; \
+from sentence_transformers import SentenceTransformer, CrossEncoder; \
+c = json.load(open('pipeline_config.json')); \
+SentenceTransformer(c['embed_model'], device='cpu'); \
+c['rerank'] and CrossEncoder(c['reranker_model'], device='cpu')"
 
 # Force offline mode at runtime so it uses the cached model
 ENV TRANSFORMERS_OFFLINE=1

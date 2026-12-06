@@ -1,0 +1,15 @@
+{
+  "filter_boilerplate": true,
+  "mmr": true,
+  "mmr_lambda": 0.7,
+  "rules": "v2",
+  "property_lookup": true,
+  "hybrid_bm25": true,
+  "rerank": true,
+  "candidate_pool": 20,
+  "decompose": true,
+  "embed_model": "HarishMaths/Hotel-Policy-Embedding",
+  "k": 8,
+  "reranker_model": "BAAI/bge-reranker-base",
+  "bge_query_prompt": "Represent this sentence for searching relevant passages: "
+}
