@@ -16,7 +16,6 @@ BACKEND_URL = "http://localhost:7860"
 
 st.set_page_config(
     page_title="Aurora Stays",
-    page_icon="🏨",
     layout="wide"
 )
 
@@ -27,7 +26,7 @@ st.set_page_config(
 
 with st.sidebar:
 
-    st.header("⚙️ Parameters")
+    st.header("Parameters")
 
     k = st.slider(
         "k (chunks to retrieve)",
@@ -60,7 +59,7 @@ with st.sidebar:
 # Main area
 # ---------------------------------------------------------
 
-st.title("🏨 Aurora Stays")
+st.title("Aurora Stays")
 st.write("Ask a question about Aurora Stays policies.")
 
 
